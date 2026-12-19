@@ -1,0 +1,14 @@
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the database for one row (public key only)
+        run: |
+          curl -sS -o /dev/null -w "HTTP %{http_code}\n" \
+            -H "apikey: sb_publishable_KqWFSnCD1EFPxFVJSA_6Dw_TzRO_wR4" \
+            "https://mpfxwywcdappwfhnxqui.supabase.co/rest/v1/contacts_summary?select=id&limit=1"
